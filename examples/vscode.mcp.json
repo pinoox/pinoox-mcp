@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "pinoox": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "pinoox-mcp"],
+      "env": {
+        "PINOOX_ROOT": "${workspaceFolder}"
+      }
+    }
+  }
+}

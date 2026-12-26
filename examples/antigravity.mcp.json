@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pinoox": {
+      "command": "npx",
+      "args": ["-y", "pinoox-mcp"],
+      "env": {
+        "PINOOX_ROOT": "/path/to/your-pinoox-project"
+      }
+    }
+  }
+}

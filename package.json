@@ -1,0 +1,65 @@
+{
+  "name": "pinoox-mcp",
+  "version": "1.0.0",
+  "description": "AI-native MCP server, Pinoox-First code auditor, Agent Skills, and multi-agent DX toolkit for Pinoox 3.x (single-app, platform, and workspace projects).",
+  "keywords": [
+    "pinoox",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "php",
+    "hmvc",
+    "pinx",
+    "skills",
+    "cursor",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity"
+  ],
+  "license": "MIT",
+  "author": "Pinoox <dev@pinoox.com>",
+  "homepage": "https://github.com/pinoox/pinoox-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pinoox/pinoox-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pinoox/pinoox-mcp/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pinoox-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "skills",
+    "examples",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "sync:knowledge": "tsx src/core/sync-knowledge.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}
