@@ -260,12 +260,18 @@ export function detectProject(explicitPath?: string): ProjectContext {
   const hasPlatformPinooxBin = fileExists(path.join(root, 'pinoox'));
   const hasAppsDir = dirExists(path.join(root, 'apps'));
   const hasPinxBin = fileExists(path.join(root, 'bin', 'pinx'));
+  const hasVendorPinxBin = fileExists(path.join(root, 'vendor', 'pinoox', 'pinx-cli', 'bin', 'pinx'));
+  const resolvedPinxBin = hasPinxBin
+    ? path.join(root, 'bin', 'pinx')
+    : hasVendorPinxBin
+      ? path.join(root, 'vendor', 'pinoox', 'pinx-cli', 'bin', 'pinx')
+      : 'pinx';
 
   if (hasWorkspaceJson || (hasWorkspaceRuntime && !hasRootAppPhp)) {
     kind = 'workspace';
     workspaceManifest = readJsonSafe<WorkspaceManifest>(path.join(root, 'pinx.workspace.json'));
     cli = 'pinx';
-    cliBinary = hasPinxBin ? path.join(root, 'bin', 'pinx') : 'pinx';
+    cliBinary = resolvedPinxBin;
 
     // Discover sibling apps
     if (dirExists(root)) {
@@ -280,7 +286,7 @@ export function detectProject(explicitPath?: string): ProjectContext {
   } else if (hasRootAppPhp) {
     kind = 'single-app';
     cli = 'pinx';
-    cliBinary = hasPinxBin ? path.join(root, 'bin', 'pinx') : 'pinx';
+    cliBinary = resolvedPinxBin;
     const manifest = parseAppManifest(root, root);
     if (manifest) apps.push(manifest);
 

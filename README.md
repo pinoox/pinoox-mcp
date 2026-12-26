@@ -36,6 +36,8 @@ Installs the `pinoox-mcp` command globally so you can use it in any Pinoox proje
 npm install -g @pinooxhq/mcp
 ```
 
+> **Upgrading from legacy unscoped `pinoox-mcp`?** Run `npm uninstall -g pinoox-mcp` first so the old global binary does not shadow `@pinooxhq/mcp` in `PATH`.
+
 Verify installation:
 
 ```bash

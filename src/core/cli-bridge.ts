@@ -99,28 +99,27 @@ function resolveExecutable(project: ProjectContext, appPath?: string): { bin: st
   const cwd = appPath ?? project.root;
   const phpBin = process.env['PINOOX_PHP_BIN'] || 'php';
 
-  if (appPath && fs.existsSync(path.join(appPath, 'bin', 'pinx'))) {
-    return { bin: phpBin, prefixArgs: [path.join(appPath, 'bin', 'pinx')], cwd: appPath };
-  }
+  const pinxCandidates = [
+    appPath ? path.join(appPath, 'bin', 'pinx') : '',
+    appPath ? path.join(appPath, 'vendor', 'pinoox', 'pinx-cli', 'bin', 'pinx') : '',
+    project.cli === 'pinx' && project.cliBinary && project.cliBinary !== 'pinx' ? project.cliBinary : '',
+    path.join(project.root, 'bin', 'pinx'),
+    path.join(project.root, 'vendor', 'pinoox', 'pinx-cli', 'bin', 'pinx'),
+    project.pincorePath ? path.resolve(project.pincorePath, '..', 'packages', 'pinx-cli', 'bin', 'pinx') : '',
+  ].filter(Boolean);
 
   if (project.cli === 'pinoox' && project.cliBinary && fs.existsSync(project.cliBinary)) {
     return { bin: phpBin, prefixArgs: [project.cliBinary], cwd: project.root };
   }
 
   if (project.cli === 'pinx') {
-    if (project.cliBinary && project.cliBinary !== 'pinx' && fs.existsSync(project.cliBinary)) {
-      return { bin: phpBin, prefixArgs: [project.cliBinary], cwd };
-    }
-    // Check if global pinx exists or pincore packages/pinx-cli
-    const workspaceBin = path.join(project.root, 'bin', 'pinx');
-    if (fs.existsSync(workspaceBin)) {
-      return { bin: phpBin, prefixArgs: [workspaceBin], cwd };
-    }
-    if (project.pincorePath) {
-      const siblingPinx = path.resolve(project.pincorePath, '..', 'packages', 'pinx-cli', 'bin', 'pinx');
-      if (fs.existsSync(siblingPinx)) {
-        return { bin: phpBin, prefixArgs: [siblingPinx], cwd };
+    for (const candidate of pinxCandidates) {
+      if (fs.existsSync(candidate)) {
+        return { bin: phpBin, prefixArgs: [candidate], cwd };
       }
+    }
+    if (process.platform === 'win32') {
+      return { bin: 'cmd.exe', prefixArgs: ['/d', '/s', '/c', 'pinx'], cwd };
     }
     return { bin: 'pinx', prefixArgs: [], cwd };
   }

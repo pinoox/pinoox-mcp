@@ -37,6 +37,8 @@ npm install -g @pinooxhq/mcp
 pinoox-mcp --version
 ```
 
+> **اگر قبلاً نسخه قدیمی `pinoox-mcp` را گلوبال نصب کرده‌اید:** ابتدا `npm uninstall -g pinoox-mcp` را اجرا کنید تا باینری قدیمی در `PATH` جایگزین `@pinooxhq/mcp` نشود.
+
 برای به‌روزرسانی به آخرین نسخه:
 
 ```bash

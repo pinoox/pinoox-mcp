@@ -51,7 +51,8 @@ return [
       path.join(root, 'routes', 'web.php'),
       `<?php
 use function Pinoox\\Router\\{collection, get};
-get('/', '@home')->name('home');
+get('/')->action([MainController::class, 'index'])->name('home');
+get('/about', '@about')->name('about');
 collection(context: 'panel', routes: __DIR__ . '/panel.php', flows: ['auth']);
 `,
     );

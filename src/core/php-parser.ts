@@ -608,16 +608,21 @@ export function parseRouteFile(source: string, pkg: string, relativeFile: string
     return ln;
   };
 
-  // 1. Function / Route:: verb calls: get('/path', ...), Route::post('/path', ...), etc.
+  // 1. Function / Route:: verb calls:
+  //    - get('/path', [Ctrl::class, 'index'])
+  //    - get('/path')->action([Ctrl::class, 'index'])->name('home')
+  //    - Route::post('/path', '@action')
   const verbRe =
-    /(?:Route::|\b)(get|post|put|patch|delete|query|options|head|purge|trace|connect|any)\s*\(\s*(?:path:\s*)?['"]([^'"]*)['"]\s*,\s*(?:action:\s*)?([^;)\n]+(?:\[[^\]]*\])?)/gi;
+    /(?:Route::|\b)(get|post|put|patch|delete|query|options|head|purge|trace|connect|any)\s*\(\s*(?:path:\s*)?['"]([^'"]*)['"]\s*(?:,\s*(?:action:\s*)?([^;)\n]+(?:\[[^\]]*\])?))?\)/gi;
   let m: RegExpExecArray | null;
   while ((m = verbRe.exec(source)) !== null) {
     const lineNum = lineOf(m.index);
     const snippet = lines.slice(lineNum - 1, Math.min(lines.length, lineNum + 4)).join(' ');
-    const nameMatch = /->name\(\s*['"]([^'"]+)['"]\s*\)/.exec(snippet);
+    const nameMatch = /->(?:name|named)\(\s*['"]([^'"]+)['"]\s*\)/.exec(snippet);
     const permMatch = /->permission\(\s*['"]([^'"]+)['"]\s*\)/.exec(snippet);
     const flowsMatch = /->flows?\(\s*\[([^\]]*)\]/.exec(snippet);
+    const chainedActionMatch = /->action(?:Name)?\(\s*([^)]+)\)/.exec(snippet);
+    const resolvedAction = (m[3] ?? chainedActionMatch?.[1] ?? '').trim().replace(/,\s*$/, '') || undefined;
     entries.push({
       package: pkg,
       file: relativeFile.replace(/\\/g, '/'),
@@ -625,7 +630,7 @@ export function parseRouteFile(source: string, pkg: string, relativeFile: string
       kind: 'route',
       method: m[1]!.toUpperCase(),
       path: m[2]!,
-      action: m[3]!.trim().replace(/,\s*$/, ''),
+      action: resolvedAction,
       name: nameMatch?.[1],
       permission: permMatch?.[1],
       flows: flowsMatch?.[1]
