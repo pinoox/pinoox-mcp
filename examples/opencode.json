@@ -3,7 +3,7 @@
   "mcp": {
     "pinoox": {
       "type": "local",
-      "command": ["npx", "-y", "pinoox-mcp"],
+      "command": ["npx", "-y", "@pinooxhq/mcp"],
       "environment": {
         "PINOOX_ROOT": "."
       },

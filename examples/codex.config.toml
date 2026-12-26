@@ -1,6 +1,6 @@
 [mcp_servers.pinoox]
 command = "npx"
-args = ["-y", "pinoox-mcp"]
+args = ["-y", "@pinooxhq/mcp"]
 
 [mcp_servers.pinoox.env]
 PINOOX_ROOT = "."

@@ -58,7 +58,7 @@ function getMcpLauncher(useLocalBinary: boolean, targetDir: string): {
   }
   return {
     command: 'npx',
-    args: ['-y', 'pinoox-mcp'],
+    args: ['-y', '@pinooxhq/mcp'],
     env: { PINOOX_ROOT: normalizedRoot },
   };
 }
@@ -102,7 +102,7 @@ Before writing ANY PHP, Twig, or theme code, follow this exact order:
 2. **Resolve the Pinoox way**: Call \`pinoox_guide\` (or \`search_docs\` / \`fetch_doc\`) to see the native Pinoox API.
 3. **Verify exact signatures**: Call \`inspect_pincore_api\` against the installed \`pincore\` — never guess Portal or helper methods.
 4. **Scaffold idiomatically**: Use \`scaffold_blueprint\` or official CLI commands (${cliLine}).
-5. **Audit after every edit**: Run \`audit_pinoox_code\` (or \`npx pinoox-mcp audit\`) and fix all errors/warnings before finishing.
+5. **Audit after every edit**: Run \`audit_pinoox_code\` (or \`npx -y @pinooxhq/mcp audit\`) and fix all errors/warnings before finishing.
 
 ## Strict Preference Ladder (Highest -> Lowest)
 
@@ -162,7 +162,7 @@ Before writing any PHP, Twig, or theme code in this Pinoox 3.x repository:
    - Never call \`request()\`, \`Url::get()\`, \`Url::app()\`, \`move_uploaded_file()\`, \`$file->move()\`, \`FileModel::create()\`, \`curl_init()\`, \`GuzzleHttp\\Client\`, \`new PDO()\`, \`$_GET/$_POST/$_FILES/$_SESSION\`, or \`require '*.config.php'\`.
    - Never extend \`Illuminate\\Database\\Eloquent\\Model\` directly — extend \`Pinoox\\Component\\Database\\Model\`.
    - Always use singular \`Controller/\`, \`Model/\`, and \`database/migrations/\`.
-4. **Post-Edit Gate**: Run \`audit_pinoox_code\` (or \`npx pinoox-mcp audit\`) after edits and fix all reported violations.
+4. **Post-Edit Gate**: Run \`audit_pinoox_code\` (or \`npx -y @pinooxhq/mcp audit\`) after edits and fix all reported violations.
 `;
 }
 
@@ -335,7 +335,7 @@ export function initPinooxAgentSetup(opts: InitOptions): InitResult {
     if (opts.installHooks) {
       const auditCmd = useLocal
         ? `node "${path.join(PACKAGE_ROOT, 'dist', 'cli.js').replace(/\\/g, '/')}" audit --severity warning`
-        : 'npx -y pinoox-mcp audit --severity warning';
+        : 'npx -y @pinooxhq/mcp audit --severity warning';
       mergeJsonConfig(
         path.join(targetDir, '.claude', 'settings.json'),
         (cur) => {

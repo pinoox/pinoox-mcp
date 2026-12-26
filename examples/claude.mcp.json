@@ -3,7 +3,7 @@
     "pinoox": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "pinoox-mcp"],
+      "args": ["-y", "@pinooxhq/mcp"],
       "env": {
         "PINOOX_ROOT": "."
       }

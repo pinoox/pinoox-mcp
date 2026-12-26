@@ -1,6 +1,6 @@
-# `pinoox-mcp` — AI-Native Development Kit for Pinoox 3.x
+# `@pinooxhq/mcp` — AI-Native Development Kit for Pinoox 3.x
 
-**`pinoox-mcp`** makes **Pinoox 3.x** (Single-App, Multi-App Platform, and Multi-App Workspace) **AI-native** across every modern AI coding agent:
+**`@pinooxhq/mcp`** (`pinoox-mcp` CLI) makes **Pinoox 3.x** (Single-App, Multi-App Platform, and Multi-App Workspace) **AI-native** across every modern AI coding agent:
 
 - **Google Antigravity** (`.agents/rules/`, `.agents/skills/`, MCP)
 - **Cursor** (`.cursor/mcp.json`, `.cursor/rules/*.mdc`, Skills)
@@ -35,10 +35,10 @@ npm run build
 
 ```bash
 # Configure all AI agents (Antigravity, Cursor, Claude Code, Codex, OpenCode, VS Code, Windsurf)
-node /path/to/pinoox-mcp/dist/cli.js init /path/to/your-pinoox-app --local --hooks
+npx -y @pinooxhq/mcp init /path/to/your-pinoox-app --agents all --hooks
 
-# Or when published to npm:
-npx -y pinoox-mcp init . --agents all --hooks
+# Or from a local build before publishing:
+node /path/to/pinoox-mcp/dist/cli.js init /path/to/your-pinoox-app --local --hooks
 ```
 
 Flags:
@@ -123,8 +123,8 @@ See the [`examples/`](./examples/) directory for ready-to-paste configs:
 
 ```bash
 # نصب قوانین، اسکیل‌ها و تنظیمات MCP روی هر پروژه پینوکس فقط با یک دستور:
-npx -y pinoox-mcp init /path/to/your-app --hooks
+npx -y @pinooxhq/mcp init /path/to/your-app --hooks
 
 # ممیزی استاندارد پینوکس روی پروژه:
-npx -y pinoox-mcp audit /path/to/your-app
+npx -y @pinooxhq/mcp audit /path/to/your-app
 ```

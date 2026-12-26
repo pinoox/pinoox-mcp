@@ -14,9 +14,9 @@ export function getPackageVersion(): string {
   try {
     const pkgPath = path.resolve(__dirname, '..', '..', 'package.json');
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
-    return pkg.version ?? '2.0.0';
+    return pkg.version ?? '1.0.0';
   } catch {
-    return '2.0.0';
+    return '1.0.0';
   }
 }
 

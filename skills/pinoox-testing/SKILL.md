@@ -31,7 +31,7 @@ Scaffold tests via CLI:
 
 Before finishing any significant change or releasing a `.pinx` package, run this checklist:
 
-1. **Static Pinoox-First Audit**: `audit_pinoox_code` (or `npx pinoox-mcp audit --fail-on error`) -> 0 errors.
+1. **Static Pinoox-First Audit**: `audit_pinoox_code` (or `npx -y @pinooxhq/mcp audit --fail-on error`) -> 0 errors.
 2. **Project Health Check**: `pinx doctor --json` / `php pinoox doctor {pkg} --json` (validates PHP, layout, `.env`, DB, frontend, dependencies, circular cycles, `auth.client.endpoints`).
 3. **Route Integrity**: `pinx routes --validate --json`.
 4. **Automated Test Suite**: `pinx test` / `php pinoox test {pkg}` -> 100% green.

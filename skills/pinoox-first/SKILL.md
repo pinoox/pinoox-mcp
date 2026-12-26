@@ -58,4 +58,4 @@ Never guess Pinoox APIs from memory. Follow this exact order:
 
 ## 5. Mandatory Verification Gate
 
-After writing or editing code, ALWAYS run `audit_pinoox_code` (or `npx pinoox-mcp audit`) and resolve every error and warning before finishing.
+After writing or editing code, ALWAYS run `audit_pinoox_code` (or `npx -y @pinooxhq/mcp audit`) and resolve every error and warning before finishing.

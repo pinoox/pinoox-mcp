@@ -43,10 +43,10 @@ jobs:
         if: matrix.node-version == 24
         run: |
           npm pack
-          TARBALL=$(ls pinoox-mcp-*.tgz | head -1)
+          TARBALL=$(ls pinooxhq-mcp-*.tgz | head -1)
           mkdir smoke && cd smoke
           npm init -y >/dev/null 2>&1
           npm install "../${TARBALL}"
           npx pinoox-mcp --version
           npx pinoox-mcp guide "file upload" --json >/dev/null
-          echo "pinoox-mcp smoke ok"
+          echo "@pinooxhq/mcp smoke ok"
