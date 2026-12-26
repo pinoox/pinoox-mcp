@@ -6,7 +6,7 @@
 
 **AI-native MCP server, Pinoox-First code auditor, Agent Skills, and multi-agent DX toolkit for Pinoox 3.x.**
 
-Works across all **3 Pinoox project modes** (**Single-App `pinx`**, **Multi-App Platform `php pinoox`**, and **Multi-App Workspace `pinx ws:*`**) and all major AI coding tools:
+Supports all **3 Pinoox project modes** (**Single-App `pinx`**, **Multi-App Platform `php pinoox`**, and **Multi-App Workspace `pinx ws:*`**) and all major AI coding agents:
 
 - **Google Antigravity** (`.agents/rules/`, `.agents/skills/`, MCP)
 - **Cursor** (`.cursor/mcp.json`, `.cursor/rules/*.mdc`, Skills)
@@ -16,69 +16,99 @@ Works across all **3 Pinoox project modes** (**Single-App `pinx`**, **Multi-App 
 - **VS Code / GitHub Copilot** (`.vscode/mcp.json`, `.github/copilot-instructions.md`)
 - **Windsurf** (`.windsurfrules`, `.agents/skills/`, MCP)
 
-> **فارسی:** برای راهنمای گام‌به‌گام فارسی به بخش [راهنمای نصب و راه‌اندازی مرحله‌به‌مرحله (فارسی)](#راهنمای-نصب-و-راهاندازی-مرحلهبهمرحله-فارسی) در پایین صفحه بروید.
+**Contents:** [Installation (npm)](#1-installation-npm) · [Usage & Agent Setup](#2-usage--agent-setup) · [MCP Capabilities](#3-mcp-capabilities) · [Development & Contributing](#4-development--contributing) · [راهنمای فارسی](#راهنمای-فارسی)
 
 ---
 
-## Why `@pinooxhq/mcp`?
+## 1. Installation (npm)
 
-Without live framework grounding, AI coding agents fall back to raw PHP or Laravel habits (`request()`, `curl_init()`, `move_uploaded_file()`, `Pinoox\Portal\Router::get()`, `new PDO()`, `Illuminate\Database\Eloquent\Model`, hardcoded `/storage/...`, external CDNs).
+**Requirement:** Node.js `>= 18.18` (`node -v`)
 
-`@pinooxhq/mcp` prevents this at **3 layers**:
+Choose whichever npm installation method fits your workflow:
 
-1. **Before coding**: Always-on rules + 5 modular Agent Skills + `pinoox_guide` enforce the Pinoox-First preference order (Helpers → Portals → Base Classes → CLI).
-2. **During coding**: 22 MCP tools give real-time project introspection, **180 offline EN/FA docs**, **live reflection of installed `vendor/pinoox/pincore` Portals & helpers**, and **15 project-aware blueprints** for backend & themes.
-3. **After coding**: A 28-rule static compliance auditor (`audit_pinoox_code` / `npx @pinooxhq/mcp audit` / optional Claude `PostToolUse` hook) catches any non-Pinoox code and shows the exact native replacement.
+### Option A — Global Install via npm (Recommended for Daily Use)
 
----
-
-## Step-by-Step Installation & Setup
-
-### Step 1 — Prerequisites
-
-- **Node.js `>= 18.18`** (check with `node -v`)
-- Any Pinoox 3.x project (Single-App, Multi-App Platform, or Pinx Workspace)
-
-No global install is required — `npx -y @pinooxhq/mcp` runs directly from npm.
-
-### Step 2 — Run One-Command Project Setup
-
-Open a terminal inside your Pinoox project root and run:
+Installs the `pinoox-mcp` command globally so you can use it in any Pinoox project:
 
 ```bash
-# Configure all supported AI agents at once (safe merge — preserves existing MCP configs)
+npm install -g @pinooxhq/mcp
+```
+
+Verify installation:
+
+```bash
+pinoox-mcp --version
+```
+
+Update to the latest version anytime:
+
+```bash
+npm update -g @pinooxhq/mcp
+```
+
+### Option B — Zero-Install via `npx`
+
+Run directly from npm without installing globally (also used automatically inside MCP client configs):
+
+```bash
+npx -y @pinooxhq/mcp --version
+```
+
+### Option C — Per-Project Dev Dependency
+
+Pin a specific version inside a repository (great for teams and CI):
+
+```bash
+npm install -D @pinooxhq/mcp
+```
+
+Then run via `npx pinoox-mcp ...` or add an npm script such as `"pinoox:audit": "pinoox-mcp audit . --fail-on error"`.
+
+---
+
+## 2. Usage & Agent Setup
+
+### Step 1 — Initialize Your Pinoox Project
+
+Open a terminal inside your Pinoox project root (Single-App, Platform, or Workspace) and run:
+
+```bash
+# If installed globally:
+pinoox-mcp init . --agents all --hooks
+
+# Or via npx (no global install):
 npx -y @pinooxhq/mcp init . --agents all --hooks
 ```
 
-Or pick only the agent(s) you use:
+To configure only specific AI agents:
 
 ```bash
-npx -y @pinooxhq/mcp init . --agents cursor,claude --hooks
-npx -y @pinooxhq/mcp init . --agents antigravity
-npx -y @pinooxhq/mcp init . --agents codex,opencode
+pinoox-mcp init . --agents cursor,claude --hooks
+pinoox-mcp init . --agents antigravity
+pinoox-mcp init . --agents codex,opencode
 ```
 
-Useful flags:
-- `--dry-run` — preview files without writing anything
+Useful `init` flags:
+- `--dry-run` — preview changes without writing files
 - `--hooks` — adds a Claude Code `PostToolUse` hook to auto-audit edits
 - `--force` — overwrite existing instruction/skill files
 
-### Step 3 — Connect Your AI Tool
+Existing MCP configs are safely merged — your other MCP servers are never deleted.
 
-Most editors pick up the generated files automatically after a reload/restart:
+### Step 2 — Activate in Your AI Agent
 
-| AI Tool | Files Created by `init` | Extra Step |
-|---------|-------------------------|------------|
-| **Cursor** | `.cursor/mcp.json`, `.cursor/rules/pinoox-first.mdc`, `.cursor/rules/pinoox-themes.mdc`, `.agents/skills/` | Restart/reload Cursor and enable `pinoox` in **Settings → MCP** |
-| **Claude Code** | `.mcp.json`, `CLAUDE.md`, `.claude/skills/`, `.claude/settings.json` (with `--hooks`) | Open project in Claude Code and approve the `.mcp.json` `pinoox` server |
-| **Google Antigravity** | `.agents/rules/pinoox-first.md`, `.agents/skills/`, `AGENTS.md`, `.agents/mcp.pinoox.json` | Copy the `pinoox` block from `.agents/mcp.pinoox.json` into Antigravity's MCP config (`mcp_config.json`) |
+| AI Agent | Files Created by `init` | Final Step |
+|----------|-------------------------|------------|
+| **Cursor** | `.cursor/mcp.json`, `.cursor/rules/pinoox-first.mdc`, `.cursor/rules/pinoox-themes.mdc`, `.agents/skills/` | Reload Cursor and enable `pinoox` in **Settings → MCP** |
+| **Claude Code** | `.mcp.json`, `CLAUDE.md`, `.claude/skills/`, `.claude/settings.json` (with `--hooks`) | Open project and approve the `pinoox` MCP server |
+| **Google Antigravity** | `.agents/rules/pinoox-first.md`, `.agents/skills/`, `AGENTS.md`, `.agents/mcp.pinoox.json` | Copy the `pinoox` block from `.agents/mcp.pinoox.json` into Antigravity's `mcp_config.json` |
 | **OpenAI Codex** | `.codex/config.toml`, `AGENTS.md`, `.agents/skills/` | Ready out of the box |
 | **OpenCode** | `opencode.json`, `AGENTS.md`, `.agents/skills/` | Ready out of the box |
-| **VS Code / Copilot** | `.vscode/mcp.json`, `.github/copilot-instructions.md` | Reload VS Code and trust the MCP server when prompted |
-| **Windsurf** | `.windsurfrules`, `.agents/skills/` | Add the `pinoox` MCP snippet from [`examples/cursor.mcp.json`](./examples/cursor.mcp.json) in Windsurf MCP settings |
+| **VS Code / Copilot** | `.vscode/mcp.json`, `.github/copilot-instructions.md` | Reload VS Code and trust the MCP server |
+| **Windsurf** | `.windsurfrules`, `.agents/skills/` | Add the `pinoox` MCP block from [`examples/cursor.mcp.json`](./examples/cursor.mcp.json) in Windsurf MCP settings |
 
 <details>
-<summary><strong>Manual MCP Config Snippets (if you prefer configuring MCP without running <code>init</code>)</strong></summary>
+<summary><strong>Manual MCP Config Snippets (without running <code>init</code>)</strong></summary>
 
 **Cursor / Antigravity / Windsurf (`mcp.json`):**
 ```json
@@ -156,49 +186,30 @@ PINOOX_ROOT = "."
 
 </details>
 
-### Step 4 — Verify Everything Works
-
-Run these two quick checks in your project terminal:
+### Step 3 — Everyday CLI & AI Workflows
 
 ```bash
-# 1. Confirm project detection (single-app, platform, or workspace)
-npx -y @pinooxhq/mcp inspect .
+# Inspect detected project kind (single-app, platform, workspace), apps, and themes
+pinoox-mcp inspect .
 
-# 2. Run the 28-rule Pinoox-First compliance audit
-npx -y @pinooxhq/mcp audit .
+# Audit code for Pinoox-First compliance (28 rules — great for pre-commit & CI)
+pinoox-mcp audit .
+pinoox-mcp audit . --fail-on error
+
+# Ask how to implement any feature the Pinoox way (English or Persian)
+pinoox-mcp guide "upload avatar image with thumbnail"
+pinoox-mcp guide "two themes site and admin panel"
+
+# Start MCP stdio server manually
+pinoox-mcp serve --root /path/to/your-pinoox-project
 ```
 
-Then ask your AI agent:
+In your AI chat, test the connection with:
 > *"Use `project_info` and `frontend_info` to summarize this Pinoox project, then audit our controllers with `audit_pinoox_code`."*
 
 ---
 
-## CLI Quick Reference
-
-```bash
-# Start MCP stdio server (default)
-npx -y @pinooxhq/mcp serve --root /path/to/project
-
-# Setup rules, 5 Agent Skills, and MCP configs for AI tools
-npx -y @pinooxhq/mcp init . --agents all --hooks
-
-# Audit any file, app, theme, or workspace (great for CI / pre-commit)
-npx -y @pinooxhq/mcp audit . --fail-on error
-
-# Ask "How to do X the Pinoox way?" (supports English & Persian)
-npx -y @pinooxhq/mcp guide "upload avatar image with thumbnail"
-npx -y @pinooxhq/mcp guide "two themes site and admin panel"
-
-# Inspect detected project mode, apps, themes, and packages
-npx -y @pinooxhq/mcp inspect .
-
-# Optional global install (gives `pinoox-mcp` command everywhere)
-npm install -g @pinooxhq/mcp
-```
-
----
-
-## MCP Capabilities
+## 3. MCP Capabilities
 
 ### 22 MCP Tools
 
@@ -237,60 +248,160 @@ npm install -g @pinooxhq/mcp
 
 ---
 
-## Maintainers: Sync Docs & Release
+## 4. Development & Contributing
+
+This section is for contributors modifying or releasing `@pinooxhq/mcp` itself.
+
+### Clone & Setup
 
 ```bash
-# Refresh offline docs & pincore API snapshot from a local Pinoox checkout
-npx tsx src/core/sync-knowledge.ts --docs /path/to/pinoox/packages/docs --core /path/to/pinoox/pincore
+git clone https://github.com/pinoox/pinoox-mcp.git
+cd pinoox-mcp
+npm install
+```
 
-# Bump version and trigger automated GitHub Actions Trusted Publishing to npm
+### Build, Typecheck & Test
+
+```bash
+npm run typecheck     # TypeScript strict type check
+npm run build         # Compile src/ -> dist/
+npm test              # Run unit, integration & stdio MCP E2E tests (Vitest)
+npm run pack:check    # Verify files included in the npm tarball
+```
+
+### Run & Test Locally Against a Pinoox Project
+
+```bash
+# Run CLI directly via tsx without building
+npm run dev -- inspect /path/to/pinoox-app
+npm run dev -- audit /path/to/pinoox-app
+
+# Configure an AI agent to point at your local build (--local)
+npm run build
+node dist/cli.js init /path/to/pinoox-app --local --agents cursor,antigravity
+```
+
+### Sync Bundled Offline Docs & Pincore API Snapshot
+
+When Pinoox docs (`packages/docs`) or `pincore` release new Portals/helpers/docs:
+
+```bash
+npx tsx src/core/sync-knowledge.ts --docs /path/to/pinoox/packages/docs --core /path/to/pinoox/pincore
+```
+
+This regenerates `data/docs-index.json` and `data/pincore-api.json`.
+
+### Release to npm (Automated Trusted Publishing)
+
+Releases publish automatically to `@pinooxhq/mcp` via [`.github/workflows/publish.yml`](./.github/workflows/publish.yml) when a matching `v*` tag is pushed:
+
+```bash
 npm version patch   # or minor / major
 git push origin main --follow-tags
 ```
 
 ---
 
-## راهنمای نصب و راه‌اندازی مرحله‌به‌مرحله (فارسی)
+## راهنمای فارسی
 
-**`@pinooxhq/mcp`** کیت رسمی هوش مصنوعی برای **پینوکس ۳** است که باعث می‌شود تمام ایجنت‌های برنامه‌نویسی (Antigravity، Cursor، Claude Code، Codex، OpenCode، VS Code و Windsurf) اپ‌ها و قالب‌ها را **دقیقاً با امکانات بومی پینوکس** (هلپرها، پورتال‌ها، Flowها، مدل‌ها، قالب‌های Twig/Vite و Sub-App) توسعه دهند و کد خام PHP نزنند.
+### ۱. نصب از طریق npm
 
-### پیش‌نیاز
-- نصب بودن **Node.js نسخه ۱۸.۱۸ یا بالاتر** (`node -v`)
-- یک پروژه پینوکس ۳ (تک‌اپ `pinx`، پلتفرم چنداپ `php pinoox` یا ورک‌اسپیس `pinx ws:*`)
+**پیش‌نیاز:** Node.js نسخه `18.18` یا بالاتر (`node -v`)
 
-### مرحله ۱ — راه‌اندازی خودکار با یک دستور
-ترمینال را داخل پوشه اصلی پروژه پینوکس خود باز کنید و اجرا کنید:
+#### روش اول — نصب گلوبال با npm (پیشنهادی برای استفاده روزمره)
+با نصب گلوبال، دستور `pinoox-mcp` در همه پوشه‌ها در دسترس قرار می‌گیرد:
 
 ```bash
+npm install -g @pinooxhq/mcp
+pinoox-mcp --version
+```
+
+برای آپدیت به آخرین نسخه:
+
+```bash
+npm update -g @pinooxhq/mcp
+```
+
+#### روش دوم — اجرای مستقیم با `npx` (بدون نیاز به نصب)
+
+```bash
+npx -y @pinooxhq/mcp --version
+```
+
+#### روش سوم — نصب داخل پروژه (برای تیم و CI)
+
+```bash
+npm install -D @pinooxhq/mcp
+```
+
+---
+
+### ۲. نحوه استفاده و راه‌اندازی روی پروژه پینوکس
+
+#### مرحله ۱ — راه‌اندازی خودکار قوانین، Skills و MCP
+ترمینال را داخل ریشه پروژه پینوکس (تک‌اپ، پلتفرم یا ورک‌اسپیس) باز کرده و اجرا کنید:
+
+```bash
+# در صورت نصب گلوبال:
+pinoox-mcp init . --agents all --hooks
+
+# یا بدون نصب با npx:
 npx -y @pinooxhq/mcp init . --agents all --hooks
 ```
 
-این دستور به‌صورت هوشمند نوع پروژه شما را تشخیص می‌دهد و **بدون خراب کردن تنظیمات قبلی**، قوانین Always-On، هر ۵ اسکیل پینوکس و فایل تنظیمات MCP را برای همه ایجنت‌ها ایجاد می‌کند.
-
-> اگر فقط از یک یا دو ابزار استفاده می‌کنید، نام همان‌ها را بدهید:
-> ```bash
-> npx -y @pinooxhq/mcp init . --agents antigravity,cursor
-> ```
-
-### مرحله ۲ — فعال‌سازی در ایجنت موردنظر
-- **Cursor**: ادیتور را Reload کنید و در `Settings → MCP` سرور `pinoox` را روشن کنید.
-- **Claude Code**: پروژه را باز کنید و پیغام تایید سرور `pinoox` از `.mcp.json` را قبول کنید.
-- **Google Antigravity**: بخش `pinoox` را از فایل ساخته‌شده `.agents/mcp.pinoox.json` داخل `mcp_config.json` خود کپی کنید (قوانین `.agents/rules/` و اسکیل‌های `.agents/skills/` خودکار شناسایی می‌شوند).
-- **Codex / OpenCode / VS Code**: فایل‌های `.codex/config.toml`، `opencode.json` و `.vscode/mcp.json` آماده هستند؛ کافیست ابزار را باز/ریلود کنید.
-
-### مرحله ۳ — تست و اطمینان از کارکرد
-در ترمینال پروژه این دو دستور را بزنید:
+برای انتخاب فقط ایجنت‌های دلخواه:
 
 ```bash
-# نمایش اطلاعات تشخیص‌داده‌شده از پروژه (تک‌اپ / پلتفرم / ورک‌اسپیس)
-npx -y @pinooxhq/mcp inspect .
-
-# ممیزی ۲۸ قانونی کد برای پیدا کردن موارد غیرپینوکسی (cURL خام، آپلود دستی، CDN خارجی و...)
-npx -y @pinooxhq/mcp audit .
-
-# دریافت راهنمای روش استاندارد پینوکس برای هر قابلیت
-npx -y @pinooxhq/mcp guide "آپلود تصویر با بندانگشتی"
+pinoox-mcp init . --agents antigravity,cursor
+pinoox-mcp init . --agents claude,codex,opencode --hooks
 ```
 
-در چت ایجنت هم می‌توانید برای تست بنویسید:
-> «با `project_info` و `frontend_info` ساختار این پروژه پینوکس را بررسی کن و با `audit_pinoox_code` کنترلرها را چک کن.»
+#### مرحله ۲ — فعال‌سازی در ایجنت
+- **Cursor**: ادیتور را Reload کرده و در `Settings → MCP` سرور `pinoox` را روشن کنید.
+- **Claude Code**: پروژه را باز کرده و تایید اتصال سرور `pinoox` را بزنید.
+- **Google Antigravity**: بلوک `pinoox` را از `.agents/mcp.pinoox.json` به فایل `mcp_config.json` اضافه کنید (قوانین `.agents/rules/` و اسکیل‌های `.agents/skills/` خودکار شناسایی می‌شوند).
+- **Codex / OpenCode / VS Code**: فایل‌های `.codex/config.toml`، `opencode.json` و `.vscode/mcp.json` خودکار ساخته می‌شوند؛ فقط ابزار را باز/ریلود کنید.
+
+#### مرحله ۳ — دستورات کاربردی روزمره
+
+```bash
+# نمایش ساختار تشخیص‌داده‌شده پروژه (تک‌اپ / پلتفرم / ورک‌اسپیس)
+pinoox-mcp inspect .
+
+# ممیزی ۲۸ قانونی کد برای پیدا کردن موارد غیرپینوکسی (مناسب برای CI و قبل از کامیت)
+pinoox-mcp audit .
+pinoox-mcp audit . --fail-on error
+
+# دریافت راهنمای روش بومی پینوکس برای هر قابلیت
+pinoox-mcp guide "آپلود تصویر با بندانگشتی"
+pinoox-mcp guide "two themes site and admin panel"
+```
+
+---
+
+### ۳. توسعه و مشارکت در خود پکیج `@pinooxhq/mcp`
+
+اگر قصد ویرایش سورس یا مشارکت در توسعه خود این ابزار را دارید:
+
+```bash
+# ۱. کلون و نصب وابستگی‌ها
+git clone https://github.com/pinoox/pinoox-mcp.git
+cd pinoox-mcp
+npm install
+
+# ۲. بررسی تایپ، بیلد و اجرای تست‌ها
+npm run typecheck
+npm run build
+npm test
+npm run pack:check
+
+# ۳. تست محلی روی یک پروژه پینوکس با بیلد لوکال (--local)
+node dist/cli.js init /path/to/pinoox-app --local --agents cursor,antigravity
+
+# ۴. همگام‌سازی مجدد مستندات و اسنپ‌شات پورتال‌ها از pincore
+npx tsx src/core/sync-knowledge.ts --docs /path/to/pinoox/packages/docs --core /path/to/pinoox/pincore
+
+# ۵. انتشار نسخه جدید روی npm (خودکار از طریق GitHub Actions)
+npm version patch
+git push origin main --follow-tags
+```
