@@ -2,25 +2,51 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [20, 22, 24]
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm test
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check tarball contents
+        if: matrix.node-version == 24
+        run: npm run pack:check
+
+      - name: Smoke test — install tarball and invoke CLI
+        if: matrix.node-version == 24
+        run: |
+          npm pack
+          TARBALL=$(ls pinoox-mcp-*.tgz | head -1)
+          mkdir smoke && cd smoke
+          npm init -y >/dev/null 2>&1
+          npm install "../${TARBALL}"
+          npx pinoox-mcp --version
+          npx pinoox-mcp guide "file upload" --json >/dev/null
+          echo "pinoox-mcp smoke ok"

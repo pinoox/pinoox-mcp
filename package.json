@@ -1,6 +1,6 @@
 {
   "name": "pinoox-mcp",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "AI-native MCP server, Pinoox-First code auditor, Agent Skills, and multi-agent DX toolkit for Pinoox 3.x (single-app, platform, and workspace projects).",
   "keywords": [
     "pinoox",
@@ -38,14 +38,19 @@
     "data",
     "skills",
     "examples",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=18.18.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/cli.ts",
+    "pack:check": "npm pack --dry-run",
     "sync:knowledge": "tsx src/core/sync-knowledge.ts",
     "test": "vitest run",
     "test:watch": "vitest",

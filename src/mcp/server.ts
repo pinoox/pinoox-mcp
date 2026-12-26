@@ -1,8 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { registerPinooxPrompts } from './prompts.js';
 import { registerPinooxResources } from './resources.js';
 import { registerPinooxTools, type ServerRuntimeConfig } from './tools.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export function getPackageVersion(): string {
+  try {
+    const pkgPath = path.resolve(__dirname, '..', '..', 'package.json');
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
+    return pkg.version ?? '2.0.0';
+  } catch {
+    return '2.0.0';
+  }
+}
 
 export const SERVER_INSTRUCTIONS = `You are connected to **pinoox-mcp**, the authoritative Pinoox 3.x development intelligence server.
 
@@ -17,7 +33,7 @@ export function createPinooxMcpServer(config: ServerRuntimeConfig = {}): McpServ
   const server = new McpServer(
     {
       name: 'pinoox-mcp',
-      version: '1.0.0',
+      version: getPackageVersion(),
     },
     {
       instructions: SERVER_INSTRUCTIONS,

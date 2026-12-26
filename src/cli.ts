@@ -6,10 +6,10 @@ import { getProjectInfo } from './core/introspect.js';
 import { detectProject } from './core/project.js';
 import { syncBundledKnowledge } from './core/sync-knowledge.js';
 import { ALL_AGENTS, initPinooxAgentSetup } from './installer/init.js';
-import { startStdioMcpServer } from './mcp/server.js';
+import { getPackageVersion, startStdioMcpServer } from './mcp/server.js';
 import type { AgentTarget, AuditSeverity } from './types.js';
 
-const VERSION = '1.0.0';
+const VERSION = getPackageVersion();
 
 function getFlagValue(args: string[], flag: string): string | undefined {
   for (let i = 0; i < args.length; i++) {
