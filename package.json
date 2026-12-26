@@ -39,6 +39,7 @@
     "skills",
     "examples",
     "README.md",
+    "README.fa.md",
     "LICENSE"
   ],
   "publishConfig": {
