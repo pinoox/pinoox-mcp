@@ -1,6 +1,6 @@
 {
   "name": "@pinooxhq/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI-native MCP server, Pinoox-First code auditor, Agent Skills, and multi-agent DX toolkit for Pinoox 3.x (single-app, platform, and workspace projects).",
   "keywords": [
     "pinoox",
